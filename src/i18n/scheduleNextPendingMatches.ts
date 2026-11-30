@@ -24,36 +24,4 @@ export const scheduleNextPendingMatches = {
     en: "There are no pending matches.",
     es: "No hay partidos pendientes.",
   },
-  table: {
-    matchNumber: {
-      pt: "Jogo",
-      en: "Match",
-      es: "Partido",
-    },
-    day: {
-      pt: "Dia",
-      en: "Day",
-      es: "Día",
-    },
-    time: {
-      pt: "Hora",
-      en: "Time",
-      es: "Hora",
-    },
-    field: {
-      pt: "Campo",
-      en: "Field",
-      es: "Campo",
-    },
-    teamA: {
-      pt: "Equipa A",
-      en: "Team A",
-      es: "Equipo A",
-    },
-    teamB: {
-      pt: "Equipa B",
-      en: "Team B",
-      es: "Equipo B",
-    },
-  },
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="section-title">
-    <h2>{{ title }}</h2>
+    <h1>{{ title }}</h1>
   </div>
 </template>
 
@@ -15,7 +15,7 @@ defineProps({
   margin-bottom: 6px;
 }
 
-.section-title h2 {
+.section-title h1 {
   margin: 0;
   color: var(--color-primary-dark);
   font-size: clamp(24px, 3vw, 32px);

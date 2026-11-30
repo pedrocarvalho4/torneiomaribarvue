@@ -84,36 +84,4 @@ export const scheduleSearch = {
     en: '{count} matches were found. Showing only the first {limit}.',
     es: 'Se encontraron {count} partidos. Mostrando solo los primeros {limit}.',
   },
-  table: {
-    matchNumber: {
-      pt: 'Jogo',
-      en: 'Match',
-      es: 'Partido',
-    },
-    day: {
-      pt: 'Dia',
-      en: 'Day',
-      es: 'Día',
-    },
-    time: {
-      pt: 'Hora',
-      en: 'Time',
-      es: 'Hora',
-    },
-    field: {
-      pt: 'Campo',
-      en: 'Field',
-      es: 'Campo',
-    },
-    teamA: {
-      pt: 'Equipa A',
-      en: 'Team A',
-      es: 'Equipo A',
-    },
-    teamB: {
-      pt: 'Equipa B',
-      en: 'Team B',
-      es: 'Equipo B',
-    },
-  },
 }

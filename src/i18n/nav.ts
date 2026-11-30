@@ -1,4 +1,6 @@
 export const nav = {
+  openMenu: { pt: "Abrir menu", en: "Open menu", es: "Abrir menú" },
+  closeMenu: { pt: "Fechar menu", en: "Close menu", es: "Cerrar menú" },
   home: {
     pt: "Início",
     en: "Home",

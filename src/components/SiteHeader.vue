@@ -1,16 +1,18 @@
 <template>
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" @keydown.esc="closeMenu(true)">
       <router-link to="/" class="brand" @click="closeMenu">
         <img :src="logo" alt="Torneio Maribar" class="logo-img" />
         <span class="brand-title">Torneio Maribar</span>
       </router-link>
 
       <button
+        ref="menuToggle"
         class="menu-toggle"
         type="button"
         :aria-expanded="isMenuOpen"
-        aria-label="Abrir menu"
+        aria-controls="site-navigation"
+        :aria-label="t(isMenuOpen ? 'nav.closeMenu' : 'nav.openMenu')"
         @click="isMenuOpen = !isMenuOpen"
       >
         <span></span>
@@ -18,7 +20,7 @@
         <span></span>
       </button>
 
-      <div class="nav-right" :class="{ open: isMenuOpen }">
+      <div id="site-navigation" class="nav-right" :class="{ open: isMenuOpen }">
         <ul class="nav-links">
           <li><router-link to="/" @click="closeMenu">{{ t('nav.home') }}</router-link></li>
           <li><router-link to="/sobre" @click="closeMenu">{{ t('nav.about') }}</router-link></li>
@@ -30,9 +32,9 @@
         </ul>
 
         <div class="language-switcher" :aria-label="t('language.selectLanguage')">
-          <button :class="{ active: language === 'pt' }" type="button" @click="setLanguage('pt')">PT</button>
-          <button :class="{ active: language === 'en' }" type="button" @click="setLanguage('en')">EN</button>
-          <button :class="{ active: language === 'es' }" type="button" @click="setLanguage('es')">ES</button>
+          <button :class="{ active: currentLanguage === 'pt' }" :aria-pressed="currentLanguage === 'pt'" type="button" @click="setLanguage('pt')">PT</button>
+          <button :class="{ active: currentLanguage === 'en' }" :aria-pressed="currentLanguage === 'en'" type="button" @click="setLanguage('en')">EN</button>
+          <button :class="{ active: currentLanguage === 'es' }" :aria-pressed="currentLanguage === 'es'" type="button" @click="setLanguage('es')">ES</button>
         </div>
       </div>
     </nav>
@@ -44,11 +46,13 @@ import { ref } from 'vue'
 import { useI18n } from '../i18n'
 import logo from '../assets/logo-tmaribar.png'
 
-const { t, setLanguage, language } = useI18n()
+const { t, setLanguage, currentLanguage } = useI18n()
 
 const isMenuOpen = ref(false)
+const menuToggle = ref(null)
 
-const closeMenu = () => {
+const closeMenu = (restoreFocus) => {
+  if (restoreFocus === true && isMenuOpen.value) menuToggle.value?.focus()
   isMenuOpen.value = false
 }
 </script>
@@ -201,8 +205,15 @@ const closeMenu = () => {
     top: 100%;
     left: 16px;
     right: 16px;
+    box-sizing: border-box;
+    max-height: calc(100vh - 100% - 16px);
+    max-height: calc(100dvh - 100% - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 14px;
     padding: 14px;
     background-color: #0b4f99;
@@ -216,6 +227,7 @@ const closeMenu = () => {
 
   .nav-links {
     flex-direction: column;
+    flex-shrink: 0;
     flex-wrap: nowrap;
     gap: 6px;
     width: 100%;
@@ -227,6 +239,7 @@ const closeMenu = () => {
 
   .nav-links a {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     padding: 11px 12px;
     font-size: 14px;
@@ -235,6 +248,7 @@ const closeMenu = () => {
 
   .language-switcher {
     align-self: flex-start;
+    flex-shrink: 0;
   }
 }
 </style>

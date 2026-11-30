@@ -55,37 +55,7 @@
         }}
       </p>
 
-      <div v-if="limitedFilteredMatches.length" class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>{{ t('scheduleSearch.table.matchNumber') }}</th>
-              <th>{{ t('scheduleSearch.table.day') }}</th>
-              <th>{{ t('scheduleSearch.table.time') }}</th>
-              <th>{{ t('scheduleSearch.table.field') }}</th>
-              <th>{{ t('scheduleSearch.table.teamA') }}</th>
-              <th></th>
-              <th>X</th>
-              <th></th>
-              <th>{{ t('scheduleSearch.table.teamB') }}</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr v-for="match in limitedFilteredMatches" :key="match.key">
-              <td>{{ match.number }}</td>
-              <td>{{ match.day }}</td>
-              <td>{{ match.time }}</td>
-              <td>{{ match.field }}</td>
-              <td>{{ match.teamA }}</td>
-              <td>{{ match.resultA }}</td>
-              <td>X</td>
-              <td>{{ match.resultB }}</td>
-              <td>{{ match.teamB }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ScheduleMatchList v-if="limitedFilteredMatches.length" :matches="limitedFilteredMatches" />
 
       <div v-else class="state-card">
         {{ t('scheduleSearch.empty') }}
@@ -97,6 +67,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
+import ScheduleMatchList from './ScheduleMatchList.vue'
 
 const { t } = useI18n()
 
@@ -339,49 +310,6 @@ input:focus {
   font-size: 14px;
   font-weight: 800;
   line-height: 1.5;
-}
-
-.table-wrapper {
-  overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-}
-
-table {
-  width: 100%;
-  min-width: 900px;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  white-space: nowrap;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-th {
-  background: var(--color-background);
-  color: var(--color-primary-dark);
-  font-weight: 800;
-}
-
-td {
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-tbody tr {
-  transition: background-color 0.2s ease;
-}
-
-tbody tr:hover {
-  background: #f8fbff;
 }
 
 .state-card {

@@ -7,59 +7,20 @@
     </p>
 
     <section class="gallery-grid">
-    <figure class="gallery-item">
-      <a href="https://photos.app.goo.gl/TC4kKbzV2p2o4zkL6" target="_blank">
-        <img src="/images/fotos2026s.jpg" :alt="t('gallery.albums.photos2026Saturday')" />
-      </a>
-      <figcaption>{{ t('gallery.albums.label2026Saturday') }}</figcaption>
-    </figure>
-
-    <figure class="gallery-item">
-      <a href="https://photos.app.goo.gl/gKNt1y7ZtdzwKYxf8" target="_blank">
-        <img src="/images/fotos2026d.jpg" :alt="t('gallery.albums.photos2026Sunday')" />
-      </a>
-      <figcaption>{{ t('gallery.albums.label2026Sunday') }}</figcaption>
-    </figure>
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/qyertcwkpV1SNkMs8" target="_blank">
-          <img src="/images/fotos2025s.jpg" :alt="t('gallery.albums.photos2025Saturday')" />
+      <figure v-for="(album, index) in albums" :key="album.photo" class="gallery-item">
+        <a :href="album.url" target="_blank" rel="noopener">
+          <img
+            :src="`/images/galeria/${album.photo}-480.webp`"
+            :srcset="`/images/galeria/${album.photo}-480.webp 480w, /images/galeria/${album.photo}-900.webp 900w`"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, calc(100vw - 48px)"
+            :alt="t(`gallery.albums.${album.alt}`)"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            decoding="async"
+            width="480"
+            height="320"
+          />
         </a>
-        <figcaption>{{ t('gallery.albums.label2025Saturday') }}</figcaption>
-      </figure>
-
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/EibMBwH2B16N9ghH7" target="_blank">
-          <img src="/images/fotos2025d.jpg" :alt="t('gallery.albums.photos2025Sunday')" />
-        </a>
-        <figcaption>{{ t('gallery.albums.label2025Sunday') }}</figcaption>
-      </figure>
-
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/hp8fLvz1LyTehZ4a7" target="_blank">
-          <img src="/images/fotos2024s.jpg" :alt="t('gallery.albums.photos2024Saturday')" />
-        </a>
-        <figcaption>{{ t('gallery.albums.label2024Saturday') }}</figcaption>
-      </figure>
-
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/NF27oLehUX7MmNJx8" target="_blank">
-          <img src="/images/fotos2024d.jpg" :alt="t('gallery.albums.photos2024Sunday')" />
-        </a>
-        <figcaption>{{ t('gallery.albums.label2024Sunday') }}</figcaption>
-      </figure>
-
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/fEXzmdKYdp9gZvLf7" target="_blank">
-          <img src="/images/fotos2022.jpg" :alt="t('gallery.albums.photos2022')" />
-        </a>
-        <figcaption>2022</figcaption>
-      </figure>
-
-      <figure class="gallery-item">
-        <a href="https://photos.app.goo.gl/bPjnK9YMF6nGyUDg6" target="_blank">
-          <img src="/images/fotos2023.jpg" :alt="t('gallery.albums.photos2023')" />
-        </a>
-        <figcaption>2023</figcaption>
+        <figcaption>{{ album.year || t(`gallery.albums.${album.caption}`) }}</figcaption>
       </figure>
     </section>
 
@@ -74,6 +35,17 @@ import SectionTitle from '../components/SectionTitle.vue'
 import InstagramFeed from '../components/InstagramFeed.vue'
 
 const { t } = useI18n()
+
+const albums = [
+  { photo: 'fotos2026s', url: 'https://photos.app.goo.gl/TC4kKbzV2p2o4zkL6', alt: 'photos2026Saturday', caption: 'label2026Saturday' },
+  { photo: 'fotos2026d', url: 'https://photos.app.goo.gl/gKNt1y7ZtdzwKYxf8', alt: 'photos2026Sunday', caption: 'label2026Sunday' },
+  { photo: 'fotos2025s', url: 'https://photos.app.goo.gl/qyertcwkpV1SNkMs8', alt: 'photos2025Saturday', caption: 'label2025Saturday' },
+  { photo: 'fotos2025d', url: 'https://photos.app.goo.gl/EibMBwH2B16N9ghH7', alt: 'photos2025Sunday', caption: 'label2025Sunday' },
+  { photo: 'fotos2024s', url: 'https://photos.app.goo.gl/hp8fLvz1LyTehZ4a7', alt: 'photos2024Saturday', caption: 'label2024Saturday' },
+  { photo: 'fotos2024d', url: 'https://photos.app.goo.gl/NF27oLehUX7MmNJx8', alt: 'photos2024Sunday', caption: 'label2024Sunday' },
+  { photo: 'fotos2022', url: 'https://photos.app.goo.gl/fEXzmdKYdp9gZvLf7', alt: 'photos2022', year: '2022' },
+  { photo: 'fotos2023', url: 'https://photos.app.goo.gl/bPjnK9YMF6nGyUDg6', alt: 'photos2023', year: '2023' },
+]
 </script>
 
 <style scoped>

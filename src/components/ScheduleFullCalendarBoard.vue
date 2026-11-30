@@ -21,6 +21,9 @@
     <div v-if="selectedCategory" class="calendar-frame-wrapper">
       <div class="calendar-frame-header">
         <h3>{{ selectedCategory.label }}</h3>
+        <a :href="selectedCategory.url" target="_blank" rel="noopener">
+          {{ t('scheduleFullCalendar.openFullCalendar') }}
+        </a>
       </div>
 
       <iframe
@@ -206,6 +209,13 @@ const selectedCategory = computed(() =>
   background: white;
 }
 
+.calendar-frame-header a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--color-primary-dark, #0b4f99);
+  font-weight: 700;
+}
+
 .state-card {
   padding: 32px 24px;
   border: 1px solid var(--color-border);
@@ -228,7 +238,7 @@ const selectedCategory = computed(() =>
   }
 
   .calendar-frame {
-    min-height: 620px;
+    min-height: clamp(320px, 75dvh, 620px);
   }
 }
 </style>

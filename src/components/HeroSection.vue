@@ -1,17 +1,18 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
+import { registrationOpenDate, registrationUrl } from '../data/tournament.js'
 
+defineProps({ secondaryHeading: Boolean })
 const { t } = useI18n()
 
-const registrationUrl = 'https://forms.gle/QiTkWNkt2Tmcb3JD9'
-const registrationOpenDate = new Date('2027-06-01T00:00:00+01:00')
-
-const now = ref(new Date())
+const opensAt = new Date(registrationOpenDate).getTime()
+const now = ref(null)
 let timer = null
 
 const remainingTime = computed(() => {
-  const diff = registrationOpenDate.getTime() - now.value.getTime()
+  if (now.value === null) return null
+  const diff = opensAt - now.value
 
   if (diff <= 0) {
     return {
@@ -35,8 +36,9 @@ const remainingTime = computed(() => {
 })
 
 onMounted(() => {
+  now.value = Date.now()
   timer = window.setInterval(() => {
-    now.value = new Date()
+    now.value = Date.now()
   }, 1000)
 })
 
@@ -52,7 +54,7 @@ onBeforeUnmount(() => {
     <div class="hero-content">
       <p class="hero-eyebrow">{{ t('home.nextEditionText') }}</p>
 
-      <h1 class="hero-title">{{ t('home.heroTitle') }}</h1>
+      <component :is="secondaryHeading ? 'h2' : 'h1'" class="hero-title">{{ t('home.heroTitle') }}</component>
 
       <p class="hero-subtitle">
         {{ t('home.heroSubtitle') }}
@@ -60,7 +62,7 @@ onBeforeUnmount(() => {
 
       <div class="hero-actions">
         <a
-          v-if="remainingTime.isOpen"
+          v-if="remainingTime?.isOpen"
           class="registration-button"
           :href="registrationUrl"
           target="_blank"
@@ -74,22 +76,22 @@ onBeforeUnmount(() => {
 
           <div class="countdown-grid">
             <div class="time-box">
-              <strong>{{ remainingTime.days }}</strong>
+              <strong>{{ remainingTime?.days ?? '–' }}</strong>
               <span>{{ t('home.countdownDays') }}</span>
             </div>
 
             <div class="time-box">
-              <strong>{{ remainingTime.hours }}</strong>
+              <strong>{{ remainingTime?.hours ?? '–' }}</strong>
               <span>{{ t('home.countdownHours') }}</span>
             </div>
 
             <div class="time-box">
-              <strong>{{ remainingTime.minutes }}</strong>
+              <strong>{{ remainingTime?.minutes ?? '–' }}</strong>
               <span>{{ t('home.countdownMinutes') }}</span>
             </div>
 
             <div class="time-box">
-              <strong>{{ remainingTime.seconds }}</strong>
+              <strong>{{ remainingTime?.seconds ?? '–' }}</strong>
               <span>{{ t('home.countdownSeconds') }}</span>
             </div>
           </div>

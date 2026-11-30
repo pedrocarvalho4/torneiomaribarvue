@@ -14,6 +14,11 @@ export const scheduleFullCalendar = {
     en: '2026 Schedule',
     es: 'Calendario de 2026',
   },
+  openFullCalendar: {
+    pt: 'Abrir calendário completo',
+    en: 'Open full schedule',
+    es: 'Abrir calendario completo',
+  },
   empty: {
     pt: 'O calendário ainda está em preparação.',
     en: 'The schedule is still being prepared.',

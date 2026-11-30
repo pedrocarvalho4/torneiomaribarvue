@@ -14,6 +14,8 @@
         <div class="video-wrapper">
           <iframe
             :src="edition.videoUrl"
+            :title="t('pastEditions.officialVideo', { year: edition.year })"
+            loading="lazy"
             frameborder="0"
             allowfullscreen
           ></iframe>

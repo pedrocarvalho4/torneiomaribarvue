@@ -51,6 +51,10 @@ export const translations = {
   scheduleFields,
   scheduleNextPendingMatches,
   rankings,
+  notFound: {
+    title: { pt: 'Página não encontrada', en: 'Page not found', es: 'Página no encontrada' },
+    back: { pt: 'Voltar ao início', en: 'Back to home', es: 'Volver al inicio' },
+  },
 }
 
 const currentLanguage = ref<Language>('pt')

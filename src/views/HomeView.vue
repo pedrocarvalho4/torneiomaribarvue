@@ -3,6 +3,7 @@ import { useI18n } from '../i18n'
 import Container from '../components/Container.vue'
 import HeroSection from '../components/HeroSection.vue'
 import SponsorsCarousel from '../components/SponsorsCarousel.vue'
+import { tournamentLocation, tournamentMapUrl } from '../data/tournament.js'
 
 const { t } = useI18n()
 </script>
@@ -15,6 +16,11 @@ const { t } = useI18n()
       <article class="info-card">
         <h2>{{ t('home.nextEditionTitle') }}</h2>
         <p>{{ t('home.nextEditionText') }}</p>
+        <p>{{ tournamentLocation }}</p>
+        <div class="edition-links">
+          <a :href="tournamentMapUrl">{{ t('home.viewMap') }}</a>
+          <RouterLink to="/informacoes-inscricoes">{{ t('nav.registrationInfo') }}</RouterLink>
+        </div>
       </article>
 
       <article class="info-card">
@@ -65,6 +71,18 @@ const { t } = useI18n()
   color: rgba(255, 255, 255, 0.92);
   font-weight: 500;
   line-height: 1.7;
+}
+
+.edition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.edition-links a {
+  color: white;
+  font-weight: 700;
 }
 
 @media (min-width: 768px) {

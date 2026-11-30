@@ -2,13 +2,13 @@
   <Container>
     <SectionTitle :title="t('registrationInfo.title')" />
 
-    <HeroSection />
+    <HeroSection secondary-heading />
 
     <section class="info-grid">
       <article class="info-card">
         <h3>{{ t('registrationInfo.mainDataTitle') }}</h3>
         <ul>
-          <li><strong>{{ t('registrationInfo.locationLabel') }}</strong> {{ t('registrationInfo.locationValue') }}</li>
+          <li><strong>{{ t('registrationInfo.locationLabel') }}</strong> <a :href="tournamentMapUrl">{{ tournamentLocation }}</a></li>
           <li><strong>{{ t('registrationInfo.datesLabel') }}</strong> {{ t('registrationInfo.datesValue') }}</li>
           <li><strong>{{ t('registrationInfo.startLabel') }}</strong> {{ t('registrationInfo.startValue') }}</li>
           <li><strong>{{ t('registrationInfo.categoriesLabel') }}</strong> {{ t('registrationInfo.categoriesValue') }}</li>
@@ -75,58 +75,19 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
 import Container from '../components/Container.vue'
 import SectionTitle from '../components/SectionTitle.vue'
-  import HeroSection from '../components/HeroSection.vue'
+import HeroSection from '../components/HeroSection.vue'
+import { tournamentLocation, tournamentMapUrl } from '../data/tournament.js'
 
 const { t } = useI18n()
-
-const registrationUrl = 'https://forms.gle/QiTkWNkt2Tmcb3JD9'
-const registrationOpenDate = new Date('2026-06-01T00:00:00+01:00')
-
-const now = ref(new Date())
-let timer = null
-
-const remainingTime = computed(() => {
-  const diff = registrationOpenDate.getTime() - now.value.getTime()
-
-  if (diff <= 0) {
-    return {
-      isOpen: true,
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    }
-  }
-
-  const totalSeconds = Math.floor(diff / 1000)
-
-  return {
-    isOpen: false,
-    days: Math.floor(totalSeconds / 86400),
-    hours: Math.floor((totalSeconds % 86400) / 3600),
-    minutes: Math.floor((totalSeconds % 3600) / 60),
-    seconds: totalSeconds % 60,
-  }
-})
-
-onMounted(() => {
-  timer = window.setInterval(() => {
-    now.value = new Date()
-  }, 1000)
-})
-
-onBeforeUnmount(() => {
-  if (timer) {
-    window.clearInterval(timer)
-  }
-})
 </script>
 
-<<style scoped>
+<style scoped>
+.info-card a {
+  color: inherit;
+}
 .info-hero {
   padding: 56px 32px;
   border-radius: var(--radius-lg);

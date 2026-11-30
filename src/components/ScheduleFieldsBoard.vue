@@ -28,41 +28,7 @@
     </div>
 
     <template v-else>
-      <div v-if="matchesByField.length" class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>{{ t('scheduleFields.table.matchNumber') }}</th>
-              <th>{{ t('scheduleFields.table.day') }}</th>
-              <th>{{ t('scheduleFields.table.time') }}</th>
-              <th>{{ t('scheduleFields.table.field') }}</th>
-              <th>{{ t('scheduleFields.table.teamA') }}</th>
-              <th></th>
-              <th>X</th>
-              <th></th>
-              <th>{{ t('scheduleFields.table.teamB') }}</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            <tr
-              v-for="match in matchesByField"
-              :key="`field-${match.key}`"
-              :class="{ 'first-pending': match.isFirstPending }"
-            >
-              <td>{{ match.number }}</td>
-              <td>{{ match.day }}</td>
-              <td>{{ match.time }}</td>
-              <td>{{ match.field }}</td>
-              <td>{{ match.teamA }}</td>
-              <td>{{ match.resultA }}</td>
-              <td>X</td>
-              <td>{{ match.resultB }}</td>
-              <td>{{ match.teamB }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ScheduleMatchList v-if="matchesByField.length" :matches="matchesByField" />
 
       <div v-else class="state-card">
         {{ t('scheduleFields.empty') }}
@@ -74,6 +40,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
+import ScheduleMatchList from './ScheduleMatchList.vue'
 
 const { t } = useI18n()
 
@@ -284,54 +251,6 @@ select {
 select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
-}
-
-.table-wrapper {
-  overflow-x: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
-}
-
-table {
-  width: 100%;
-  min-width: 900px;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  white-space: nowrap;
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-th {
-  background: var(--color-background);
-  color: var(--color-primary-dark);
-  font-weight: 800;
-}
-
-td {
-  color: var(--color-text);
-  font-weight: 500;
-}
-
-tbody tr {
-  transition: background-color 0.2s ease;
-}
-
-tbody tr:hover {
-  background: #f8fbff;
-}
-
-.first-pending {
-  background: #eaf4ff;
-  font-weight: 800;
 }
 
 .state-card {

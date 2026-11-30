@@ -29,11 +29,6 @@ export const registrationInfo = {
     en: "📍 Location:",
     es: "📍 Local:",
   },
-  locationValue: {
-    pt: "Maribar",
-    en: "Maribar",
-    es: "Maribar",
-  },
   datesLabel: {
     pt: "🗓️ Datas:",
     en: "🗓️ Dates:",

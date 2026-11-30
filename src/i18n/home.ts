@@ -19,6 +19,11 @@ export const home = {
     en: "7 and 8 August 2027",
     es: "7 y 8 de agosto de 2027",
   },
+  viewMap: {
+    pt: "Ver no mapa",
+    en: "View on the map",
+    es: "Ver en el mapa",
+  },
   categoriesTitle: {
     pt: "Categorias",
     en: "Categories",
