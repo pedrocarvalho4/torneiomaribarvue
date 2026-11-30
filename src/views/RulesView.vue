@@ -12,8 +12,8 @@
         <a href="#funcionamento">{{ t('rules.nav.general') }}</a>
         <a href="#regras">{{ t('rules.nav.rules') }}</a>
         <a href="#torneio">{{ t('rules.nav.tournament') }}</a>
-        <a href="#sub16">{{ t('rules.nav.sub16') }}</a>
-        <a href="#seniores">{{ t('rules.nav.seniors') }}</a>
+        <a href="#sub16">{{ t('rules.competitionFormat.title') }}</a>
+        <a href="#seniores">{{ t('rules.seniors.title') }}</a>
         <a href="#premios">{{ t('rules.nav.prizes') }}</a>
         <a href="#taca">{{ t('rules.nav.maribarCup') }}</a>
         <a href="#inscricoes">{{ t('rules.nav.registrations') }}</a>
@@ -38,11 +38,12 @@
           <ul>
             <li>{{ t('rules.regulations.rule1') }}</li>
             <li>{{ t('rules.regulations.rule2') }}</li>
-            <li><strong>{{ t('rules.regulations.mixedLabel') }}</strong> {{ t('rules.regulations.mixedRule') }}</li>
             <li><strong>{{ t('rules.regulations.sub16Label') }}</strong> {{ t('rules.regulations.sub16Rule') }}</li>
             <li>{{ t('rules.regulations.rule5') }}</li>
             <li>{{ t('rules.regulations.rule6') }}</li>
-            <li>{{ t('rules.regulations.rule7') }}</li>
+            <li><strong>{{ t('common.parentChildMini') }}:</strong> {{ t('rules.regulations.parentChildMiniRule') }}</li>
+            <li>{{ t('rules.regulations.categoryCombination') }}</li>
+            <li>{{ t('rules.regulations.incompatibleCategories') }}</li>
           </ul>
           <p>{{ t('rules.regulations.finalDecision') }}</p>
         </article>
@@ -55,35 +56,35 @@
             <li>{{ t('common.male') }}</li>
             <li>{{ t('common.mixed') }}</li>
             <li>{{ t('common.sub16') }}</li>
+            <li>{{ t('common.parentChildMini') }}</li>
           </ul>
         </article>
 
         <article id="sub16" class="rule-section">
-          <h3>{{ t('rules.sub16.title') }}</h3>
+          <h3 id="pai-filho-mini">{{ t('rules.competitionFormat.title') }}</h3>
           <p>{{ t('rules.common.bracketMayChange') }}</p>
-          <h4>{{ t('rules.common.firstStage') }}</h4>
+          <h4>{{ t('rules.common.firstStageOneSet') }}</h4>
           <ul>
-            <li>{{ t('rules.sub16.firstStageRule1') }}</li>
-            <li>{{ t('rules.sub16.firstStageRule2') }}</li>
+            <li>{{ t('rules.common.groupAllocation') }}</li>
+            <li>{{ t('rules.common.groupRoundRobin') }}</li>
           </ul>
-          <h4>{{ t('rules.common.secondStage') }}</h4>
+          <h4>{{ t('rules.common.secondStageBestOfThree') }}</h4>
           <ul>
-            <li>{{ t('rules.sub16.secondStageRule1') }}</li>
-            <li>{{ t('rules.sub16.secondStageRule2') }}</li>
+            <li>{{ t('rules.competitionFormat.placementMatches') }}</li>
           </ul>
         </article>
 
         <article id="seniores" class="rule-section">
           <h3>{{ t('rules.seniors.title') }}</h3>
           <p>{{ t('rules.common.bracketMayChange') }}</p>
-          <h4>{{ t('rules.common.firstStage') }}</h4>
+          <h4>{{ t('rules.common.firstStageOneSet') }}</h4>
           <ul>
-            <li>{{ t('rules.seniors.firstStageRule1') }}</li>
-            <li>{{ t('rules.seniors.firstStageRule2') }}</li>
+            <li>{{ t('rules.common.groupAllocation') }}</li>
+            <li>{{ t('rules.common.groupRoundRobin') }}</li>
             <li>{{ t('rules.seniors.firstStageRule3') }}</li>
             <li>{{ t('rules.seniors.firstStageRule4') }}</li>
           </ul>
-          <h4>{{ t('rules.common.secondStage') }}</h4>
+          <h4>{{ t('rules.common.secondStageBestOfThree') }}</h4>
           <ul>
             <li>{{ t('rules.seniors.secondStageRule1') }}</li>
             <li>{{ t('rules.seniors.secondStageRule2') }}</li>
@@ -93,16 +94,7 @@
 
         <article id="premios" class="rule-section">
           <h3>{{ t('rules.prizes.title') }}</h3>
-          <h4>{{ t('common.sub16') }}</h4>
-          <ul>
-            <li>{{ t('rules.prizes.sub16First') }}</li>
-            <li>{{ t('rules.prizes.sub16Others') }}</li>
-          </ul>
-          <h4>{{ t('rules.prizes.seniorCategories') }}</h4>
-          <ul>
-            <li>{{ t('rules.prizes.seniorsFirst') }}</li>
-            <li>{{ t('rules.prizes.seniorsSecond') }}</li>
-          </ul>
+          <p>{{ t('rules.prizes.firstPlace') }}</p>
         </article>
 
         <article id="taca" class="rule-section">
@@ -118,20 +110,18 @@
             <li>{{ t('rules.maribarCup.bracketRule3') }}</li>
           </ul>
           <h4>{{ t('rules.maribarCup.prizesTitle') }}</h4>
-          <ul>
-            <li>{{ t('rules.maribarCup.firstPrize') }}</li>
-            <li>{{ t('rules.maribarCup.secondPrize') }}</li>
-          </ul>
+          <p>{{ t('rules.maribarCup.finalistPrize') }}</p>
         </article>
 
         <article id="inscricoes" class="rule-section">
           <h3>{{ t('rules.registrations.title') }}</h3>
           <p>{{ t('rules.registrations.text') }}</p>
           <ul>
-            <li v-html="t('rules.registrations.maxMale')"></li>
-            <li v-html="t('rules.registrations.maxMixed')"></li>
-            <li v-html="t('rules.registrations.maxFemale')"></li>
-            <li v-html="t('rules.registrations.maxSub16')"></li>
+            <li>{{ t('registrationInfo.slotsMale') }}</li>
+            <li>{{ t('registrationInfo.slotsMixed') }}</li>
+            <li>{{ t('registrationInfo.slotsFemale') }}</li>
+            <li>{{ t('registrationInfo.slotsSub16') }}</li>
+            <li>{{ t('registrationInfo.slotsParentChildMini') }}</li>
           </ul>
 
           <h4>{{ t('rules.registrations.changesTitle') }}</h4>

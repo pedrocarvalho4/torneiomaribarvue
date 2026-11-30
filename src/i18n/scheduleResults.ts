@@ -1,8 +1,8 @@
 export const scheduleResults = {
   title: {
-    pt: "Calendários & Resultados",
-    en: "Schedules & Results",
-    es: "Calendarios y Resultados",
+    pt: "Calendários & Resultados de 2026",
+    en: "2026 Schedules & Results",
+    es: "Calendarios y Resultados de 2026",
   },
   emptyTitle: {
     pt: "📢 Informações brevemente disponíveis",

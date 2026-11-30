@@ -25,9 +25,9 @@ export const home = {
     es: "Categorías",
   },
   categoriesText: {
-    pt: "Masculino, Feminino, Misto e Sub-16.",
-    en: "Male, Female, Mixed and Under-16.",
-    es: "Masculino, Femenino, Mixto y Sub-16.",
+    pt: "Masculino, Feminino, Misto, Sub-16 e Pai-Filho (Mini).",
+    en: "Male, Female, Mixed, Under-16 and Parent-Child (Mini).",
+    es: "Masculino, Femenino, Mixto, Sub-16 y Padre-Hijo (Mini).",
   },
   consultTournamentTitle: {
     pt: "Consulta o Torneio",

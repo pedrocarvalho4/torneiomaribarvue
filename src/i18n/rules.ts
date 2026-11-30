@@ -30,16 +30,6 @@ export const rules = {
       en: "The Tournament",
       es: "El Torneo",
     },
-    sub16: {
-      pt: "Sub-16",
-      en: "U16",
-      es: "Sub-16",
-    },
-    seniors: {
-      pt: "Seniores",
-      en: "Seniors",
-      es: "Sénior",
-    },
     prizes: {
       pt: "Prémios",
       en: "Prizes",
@@ -83,9 +73,9 @@ export const rules = {
       es: "Inicio de los partidos",
     },
     text1: {
-      pt: "No check-in, todos os atletas recebem uma t-shirt, uma garrafa de água e assinam o Termo de Responsabilidade.",
-      en: "At check-in, all players receive a t-shirt, a bottle of water and sign the Responsibility Statement.",
-      es: "En el check-in, todos los atletas reciben una camiseta, una botella de agua y firman el Documento de Responsabilidad.",
+      pt: "No check-in, todos os atletas recebem uma t-shirt e uma garrafa de água.",
+      en: "At check-in, all players receive a t-shirt and a bottle of water.",
+      es: "En el check-in, todos los atletas reciben una camiseta y una botella de agua.",
     },
     text2: {
       pt: "Os árbitros são os próprios atletas que participam no jogo, sendo obrigatório existir um elemento externo responsável pelo marcador.",
@@ -114,25 +104,20 @@ export const rules = {
       en: "Sending the ball directly to the opponent’s court with an overhead finger pass is a fault.",
       es: "Enviar el balón directamente al campo contrario con toque de dedos es falta.",
     },
-    mixedLabel: {
-      pt: "Mistos:",
-      en: "Mixed:",
-      es: "Mixto:",
-    },
-    mixedRule: {
-      pt: "é permitido jogar com dois atletas do mesmo género desde que um seja menor de 14 anos, nascido em 2013 ou depois.",
-      en: "it is allowed to play with two athletes of the same gender as long as one is under 14 years old, born in 2013 or later.",
-      es: "se permite jugar con dos atletas del mismo género siempre que uno sea menor de 14 años, nacido en 2013 o después.",
-    },
     sub16Label: {
       pt: "Sub-16:",
       en: "U16:",
       es: "Sub-16:",
     },
     sub16Rule: {
-      pt: "duplas com atletas nascidos em 2011 ou depois.",
-      en: "pairs with athletes born in 2011 or later.",
-      es: "parejas con atletas nacidos en 2011 o después.",
+      pt: "duplas com atletas nascidos em 2012 ou depois.",
+      en: "pairs with athletes born in 2012 or later.",
+      es: "parejas con atletas nacidos en 2012 o después.",
+    },
+    parentChildMiniRule: {
+      pt: "o atleta Mini tem de ter nascido em 2013 ou depois.",
+      en: "the Mini athlete must have been born in 2013 or later.",
+      es: "el atleta Mini debe haber nacido en 2013 o después.",
     },
     rule5: {
       pt: "No Sub-16 não há separação por género.",
@@ -144,10 +129,15 @@ export const rules = {
       en: "U16 athletes cannot compete in the senior Men’s and/or Women’s categories.",
       es: "Los atletas Sub-16 no pueden competir en las categorías sénior Masculina y/o Femenina.",
     },
-    rule7: {
-      pt: "A participação nos Mistos é acumulável com outro dos três escalões.",
-      en: "Participation in the Mixed category can be combined with one of the other three categories.",
-      es: "La participación en Mixto se puede acumular con una de las otras tres categorías.",
+    categoryCombination: {
+      pt: "A participação em Mistos ou em Pai-Filho (Mini) pode ser acumulada com um dos escalões Masculino, Feminino ou Sub-16.",
+      en: "Athletes in either Mixed or Parent-Child (Mini) can also compete in one of the Men’s, Women’s or U16 categories.",
+      es: "La participación en Mixto o en Padre-Hijo (Mini) se puede combinar con una de las categorías Masculino, Femenino o Sub-16.",
+    },
+    incompatibleCategories: {
+      pt: "Quem participa em Mistos não pode participar em Pai-Filho (Mini) na mesma edição.",
+      en: "Athletes cannot compete in both Mixed and Parent-Child (Mini) in the same edition.",
+      es: "No se puede competir en Mixto y en Padre-Hijo (Mini) en la misma edición.",
     },
     finalDecision: {
       pt: "Casos omissos serão decididos pela organização.",
@@ -173,59 +163,44 @@ export const rules = {
       en: "The competition format may change depending on the final number of registered teams.",
       es: "El formato competitivo podrá sufrir cambios según el número final de equipos inscritos.",
     },
-    firstStage: {
-      pt: "1.ª Fase",
-      en: "1st Stage",
-      es: "1.ª Fase",
+    firstStageOneSet: {
+      pt: "1.ª Fase (1 set aos 21 pontos)",
+      en: "1st Stage (1 set to 21 points)",
+      es: "1.ª Fase (1 set a 21 puntos)",
     },
-    secondStage: {
-      pt: "2.ª Fase",
-      en: "2nd Stage",
-      es: "2.ª Fase",
+    secondStageBestOfThree: {
+      pt: "2.ª Fase (melhor de 3 sets aos 15 pontos)",
+      en: "2nd Stage (best of 3 sets to 15 points)",
+      es: "2.ª Fase (al mejor de 3 sets a 15 puntos)",
     },
-  },
-  sub16: {
-    title: {
-      pt: "Sub-16",
-      en: "U16",
-      es: "Sub-16",
-    },
-    firstStageRule1: {
+    groupAllocation: {
       pt: "As equipas serão distribuídas por grupos.",
       en: "Teams will be divided into groups.",
       es: "Los equipos serán distribuidos en grupos.",
     },
-    firstStageRule2: {
+    groupRoundRobin: {
       pt: "Jogam todos contra todos dentro do respetivo grupo.",
       en: "All teams play each other within their group.",
       es: "Juegan todos contra todos dentro de su grupo.",
     },
-    secondStageRule1: {
-      pt: "As melhores equipas avançam para a fase final.",
-      en: "The best teams advance to the final stage.",
-      es: "Los mejores equipos avanzan a la fase final.",
+  },
+  competitionFormat: {
+    title: {
+      pt: "Sub-16 e Pai-Filho (Mini)",
+      en: "U16 and Parent-Child (Mini)",
+      es: "Sub-16 y Padre-Hijo (Mini)",
     },
-    secondStageRule2: {
-      pt: "A fase final será disputada em formato eliminatório.",
-      en: "The final stage will be played in knockout format.",
-      es: "La fase final se disputará en formato eliminatorio.",
+    placementMatches: {
+      pt: "Cruzamento entre grupos para definir a classificação.",
+      en: "Teams from different groups play each other to determine the final standings.",
+      es: "Cruces entre grupos para definir la clasificación final.",
     },
   },
   seniors: {
     title: {
-      pt: "Seniores",
-      en: "Seniors",
-      es: "Sénior",
-    },
-    firstStageRule1: {
-      pt: "As equipas serão distribuídas por grupos.",
-      en: "Teams will be divided into groups.",
-      es: "Los equipos serán distribuidos en grupos.",
-    },
-    firstStageRule2: {
-      pt: "Jogam todos contra todos dentro do respetivo grupo.",
-      en: "All teams play each other within their group.",
-      es: "Juegan todos contra todos dentro de su grupo.",
+      pt: "Masculino / Feminino / Misto",
+      en: "Men’s / Women’s / Mixed",
+      es: "Masculino / Femenino / Mixto",
     },
     firstStageRule3: {
       pt: "A classificação será definida pelos resultados obtidos na fase de grupos.",
@@ -259,30 +234,10 @@ export const rules = {
       en: "Prizes",
       es: "Premios",
     },
-    sub16First: {
-      pt: "1.º lugar: prémio para a dupla vencedora.",
-      en: "1st place: prize for the winning pair.",
-      es: "1.º puesto: premio para la pareja ganadora.",
-    },
-    sub16Others: {
-      pt: "Restantes classificados: prémios ou lembranças definidos pela organização.",
-      en: "Other rankings: prizes or souvenirs defined by the organisation.",
-      es: "Resto de clasificados: premios o recuerdos definidos por la organización.",
-    },
-    seniorCategories: {
-      pt: "Categorias Seniores",
-      en: "Senior Categories",
-      es: "Categorías Sénior",
-    },
-    seniorsFirst: {
-      pt: "1.º lugar: prémio para a dupla vencedora.",
-      en: "1st place: prize for the winning pair.",
-      es: "1.º puesto: premio para la pareja ganadora.",
-    },
-    seniorsSecond: {
-      pt: "2.º lugar: prémio para a dupla finalista.",
-      en: "2nd place: prize for the finalist pair.",
-      es: "2.º puesto: premio para la pareja finalista.",
+    firstPlace: {
+      pt: "Medalhas/Taças para os 1.ºs classificados.",
+      en: "Medals/Trophies for the first-place teams.",
+      es: "Medallas/Trofeos para los primeros clasificados.",
     },
   },
   maribarCup: {
@@ -331,15 +286,10 @@ export const rules = {
       en: "Prizes",
       es: "Premios",
     },
-    firstPrize: {
-      pt: "1.º lugar: prémio para a dupla vencedora.",
-      en: "1st place: prize for the winning pair.",
-      es: "1.º puesto: premio para la pareja ganadora.",
-    },
-    secondPrize: {
-      pt: "2.º lugar: prémio para a dupla finalista.",
-      en: "2nd place: prize for the finalist pair.",
-      es: "2.º puesto: premio para la pareja finalista.",
+    finalistPrize: {
+      pt: "Prémio simbólico para as duplas finalistas.",
+      en: "Symbolic prize for the finalist pairs.",
+      es: "Premio simbólico para las parejas finalistas.",
     },
   },
   registrations: {
@@ -352,26 +302,6 @@ export const rules = {
       pt: "As inscrições estão sujeitas ao número máximo de equipas definido para cada escalão.",
       en: "Registrations are subject to the maximum number of teams defined for each category.",
       es: "Las inscripciones están sujetas al número máximo de equipos definido para cada categoría.",
-    },
-    maxMale: {
-      pt: "<strong>Masculino:</strong> número máximo de equipas definido pela organização.",
-      en: "<strong>Men:</strong> maximum number of teams defined by the organisation.",
-      es: "<strong>Masculino:</strong> número máximo de equipos definido por la organización.",
-    },
-    maxMixed: {
-      pt: "<strong>Mistos:</strong> número máximo de equipas definido pela organização.",
-      en: "<strong>Mixed:</strong> maximum number of teams defined by the organisation.",
-      es: "<strong>Mixto:</strong> número máximo de equipos definido por la organización.",
-    },
-    maxFemale: {
-      pt: "<strong>Feminino:</strong> número máximo de equipas definido pela organização.",
-      en: "<strong>Women:</strong> maximum number of teams defined by the organisation.",
-      es: "<strong>Femenino:</strong> número máximo de equipos definido por la organización.",
-    },
-    maxSub16: {
-      pt: "<strong>Sub-16:</strong> número máximo de equipas definido pela organização.",
-      en: "<strong>U16:</strong> maximum number of teams defined by the organisation.",
-      es: "<strong>Sub-16:</strong> número máximo de equipos definido por la organización.",
     },
     changesTitle: {
       pt: "Alterações às inscrições",

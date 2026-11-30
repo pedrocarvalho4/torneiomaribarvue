@@ -14,6 +14,7 @@
           <li><strong>{{ t('registrationInfo.categoriesLabel') }}</strong> {{ t('registrationInfo.categoriesValue') }}</li>
         </ul>
         <p class="note">{{ t('registrationInfo.sub16Note') }}</p>
+        <p class="note">{{ t('common.parentChildMini') }}: {{ t('rules.regulations.parentChildMiniRule') }}</p>
       </article>
 
       <article class="info-card">
@@ -65,6 +66,7 @@
           <li>{{ t('registrationInfo.slotsMixed') }}</li>
           <li>{{ t('registrationInfo.slotsFemale') }}</li>
           <li>{{ t('registrationInfo.slotsSub16') }}</li>
+          <li>{{ t('registrationInfo.slotsParentChildMini') }}</li>
         </ul>
       </article>
     </section>

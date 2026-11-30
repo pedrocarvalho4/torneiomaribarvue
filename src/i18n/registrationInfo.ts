@@ -60,14 +60,14 @@ export const registrationInfo = {
     es: "🏐 Categorías:",
   },
   categoriesValue: {
-    pt: "Feminino, Masculino, Misto e Sub-16",
-    en: "Female, Male, Mixed and Under-16",
-    es: "Femenino, Masculino, Mixto y Sub-16",
+    pt: "Feminino, Masculino, Misto, Sub-16 e Pai-Filho (Mini)",
+    en: "Female, Male, Mixed, Under-16 and Parent-Child (Mini)",
+    es: "Femenino, Masculino, Mixto, Sub-16 y Padre-Hijo (Mini)",
   },
   sub16Note: {
-    pt: "Sub-16: atletas nascidos em 2011 ou depois.",
-    en: "Under-16: athletes born in 2011 or later.",
-    es: "Sub-16: atletas nacidos en 2011 o después.",
+    pt: "Sub-16: atletas nascidos em 2012 ou depois.",
+    en: "Under-16: athletes born in 2012 or later.",
+    es: "Sub-16: atletas nacidos en 2012 o después.",
   },
   priceTitle: {
     pt: "Preço por atleta",
@@ -95,9 +95,9 @@ export const registrationInfo = {
     es: "inscripción en una 2.ª categoría",
   },
   priceDinnerAthleteStrong: {
-    pt: "+3€ por atleta",
-    en: "+€3 per athlete",
-    es: "+3€ por atleta",
+    pt: "+5€ por atleta",
+    en: "+€5 per athlete",
+    es: "+5€ por atleta",
   },
   priceDinnerAthleteText: {
     pt: "jantar convívio (sábado à noite no Maribar)*",
@@ -105,9 +105,9 @@ export const registrationInfo = {
     es: "cena de convivencia sábado por la noche en Maribar*",
   },
   priceDinnerGuestStrong: {
-    pt: "+3€ por acompanhante",
-    en: "+€3 per guest",
-    es: "+3€ por acompañante",
+    pt: "+5€ por acompanhante",
+    en: "+€5 per guest",
+    es: "+5€ por acompañante",
   },
   priceDinnerGuestText: {
     pt: "jantar convívio (todos são bem-vindos)*",
@@ -203,6 +203,11 @@ export const registrationInfo = {
     pt: "8 duplas Sub-16",
     en: "8 Under-16 pairs",
     es: "8 duplas Sub-16",
+  },
+  slotsParentChildMini: {
+    pt: "8 duplas Pai-Filho (Mini)",
+    en: "8 Parent-Child (Mini) pairs",
+    es: "8 duplas Padre-Hijo (Mini)",
   },
   registrationsTitle: {
     pt: "Inscrições",

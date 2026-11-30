@@ -1,8 +1,8 @@
 export const scheduleFullCalendar = {
   title: {
-    pt: 'Calendários',
-    en: 'Schedules',
-    es: 'Calendarios',
+    pt: 'Calendários de 2026',
+    en: '2026 Schedules',
+    es: 'Calendarios de 2026',
   },
   description: {
     pt: 'Consulta os calendários por fase e escalão.',
@@ -10,9 +10,9 @@ export const scheduleFullCalendar = {
     es: 'Consulta los calendarios por fase y categoría.',
   },
   frameTitle: {
-    pt: 'Calendário',
-    en: 'Schedule',
-    es: 'Calendario',
+    pt: 'Calendário de 2026',
+    en: '2026 Schedule',
+    es: 'Calendario de 2026',
   },
   empty: {
     pt: 'O calendário ainda está em preparação.',

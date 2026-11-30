@@ -1,8 +1,8 @@
 export const testSchedule = {
   title: {
-    pt: 'Calendário',
-    en: 'Schedule',
-    es: 'Calendario',
+    pt: 'Calendário de 2026',
+    en: '2026 Schedule',
+    es: 'Calendario de 2026',
   },
   back: {
     pt: 'Voltar',
@@ -10,9 +10,9 @@ export const testSchedule = {
     es: 'Volver',
   },
   description: {
-    pt: 'Consulte aqui os calendários. Os horários dos jogos serão disponibilizados no dia do torneio, a partir das 9h.',
-    en: 'View the schedules here. Match times will be available on the day of the tournament from 9:00 AM.',
-    es: 'Consulta aquí los calendarios. Los horarios de los partidos estarán disponibles el día del torneo a partir de las 9:00.',
+    pt: 'Consulta os calendários por escalão e os horários dos jogos por campo.',
+    en: 'View schedules by category and match times by court.',
+    es: 'Consulta los calendarios por categoría y los horarios de los partidos por pista.',
   },
   search: {
     pt: 'Pesquisar',
@@ -25,9 +25,9 @@ export const testSchedule = {
     es: 'Partidos por Campo',
   },
   calendars: {
-    pt: 'Calendários',
-    en: 'Schedules',
-    es: 'Calendarios',
+    pt: 'Calendários de 2026',
+    en: '2026 Schedules',
+    es: 'Calendarios de 2026',
   },
   nextPendingMatches: {
     pt: 'Próximos 40 Jogos',

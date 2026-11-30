@@ -19,6 +19,11 @@ export const common = {
     en: "Under-16",
     es: "Sub-16",
   },
+  parentChildMini: {
+    pt: "Pai-Filho (Mini)",
+    en: "Parent-Child (Mini)",
+    es: "Padre-Hijo (Mini)",
+  },
   all: {
     pt: "Todos",
     en: "All",
