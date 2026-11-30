@@ -40,9 +40,9 @@ export const registrationInfo = {
     es: "🗓️ Fechas:",
   },
   datesValue: {
-    pt: "25 e 26 de julho de 2026",
-    en: "25 and 26 July 2026",
-    es: "25 y 26 de julio de 2026",
+    pt: "7 e 8 de agosto de 2027",
+    en: "7 and 8 August 2027",
+    es: "7 y 8 de agosto de 2027",
   },
   startLabel: {
     pt: "🕘 Início:",
