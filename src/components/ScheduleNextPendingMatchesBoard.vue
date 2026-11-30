@@ -31,9 +31,8 @@ import { fieldsWorkbook2026, scheduleFields } from '../data/scheduleFields.js'
 
 const { t } = useI18n()
 
-const props = defineProps({ sheetId: String })
-const sheetId = props.sheetId || fieldsWorkbook2026
-const fields = props.sheetId ? scheduleFields : scheduleFields.slice(0, 20)
+const props = defineProps({ loadMatches: Function })
+const fields = props.loadMatches ? scheduleFields : scheduleFields.slice(0, 20)
 
 const rows = ref([])
 const loading = ref(false)
@@ -65,7 +64,7 @@ function normalizeRow(row, field) {
 }
 
 async function fetchField(field) {
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${field.gid}&_=${Date.now()}`
+  const url = `https://docs.google.com/spreadsheets/d/${fieldsWorkbook2026}/gviz/tq?tqx=out:json&gid=${field.gid}&_=${Date.now()}`
   const response = await fetch(url)
   const text = await response.text()
   const json = JSON.parse(text.substring(47).slice(0, -2))
@@ -78,9 +77,12 @@ async function loadSchedule() {
   error.value = false
 
   try {
-    const results = await Promise.allSettled(fields.map((field) => fetchField(field)))
-    if (props.sheetId && results.every((result) => result.status === 'rejected')) error.value = true
+    if (props.loadMatches) {
+      rows.value = await props.loadMatches()
+      return
+    }
 
+    const results = await Promise.allSettled(fields.map((field) => fetchField(field)))
     rows.value = results
       .filter((result) => result.status === 'fulfilled')
       .flatMap((result) => result.value)

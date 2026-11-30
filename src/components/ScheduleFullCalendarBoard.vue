@@ -27,13 +27,11 @@
       </div>
 
       <iframe
-        v-if="selectedCategory.embedUrl"
         :title="`${t(preview ? 'calendarPreview.calendarTitle' : 'scheduleFullCalendar.frameTitle')} ${selectedCategory.label}`"
-        :src="selectedCategory.embedUrl"
+        :src="selectedCategory.url"
         class="calendar-frame"
         loading="lazy"
       />
-      <p v-else class="state-card">{{ t('calendarPreview.embeddedPending') }}</p>
     </div>
 
     <div v-else class="state-card">
@@ -65,16 +63,13 @@ const categoryTabs = [
 ]
 
 const calendarCategories = computed(() => categoryTabs.map(([id, label, gid]) => {
-  const publishedUrl = props.preview ? props.preview.publishedCalendarUrl : publishedCalendar2026
-  const embedUrl = publishedUrl ? new URL(publishedUrl) : null
-  embedUrl?.searchParams.set('gid', gid)
-  embedUrl?.searchParams.set('single', 'true')
-  const embedHref = embedUrl?.href
+  const url = new URL(props.preview?.publishedCalendarUrl ?? publishedCalendar2026)
+  url.searchParams.set('gid', gid)
+  url.searchParams.set('single', 'true')
   return {
     id,
     label: t(`scheduleFullCalendar.categories.${label}`),
-    embedUrl: embedHref,
-    url: embedHref ?? `https://docs.google.com/spreadsheets/d/${props.preview.matchesWorkbook}/edit#gid=${gid}`,
+    url: url.href,
   }
 }))
 

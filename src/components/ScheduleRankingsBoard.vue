@@ -118,11 +118,12 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useI18n } from '../i18n'
+import { parseCsv, publishedScheduleCsvUrl } from '../data/scheduleCsv.js'
 
 const { t } = useI18n()
 
-const props = defineProps({ sheetId: String, publishedCalendarUrl: String })
-const spreadsheetId = props.sheetId || '14ICaVXjlOjBSFDSxW3p8TrE5y0KsLJJIwR4-NMxytQk'
+const props = defineProps({ publishedCalendarUrl: String })
+const spreadsheetId = '14ICaVXjlOjBSFDSxW3p8TrE5y0KsLJJIwR4-NMxytQk'
 
 const competitions = [
   {
@@ -206,14 +207,7 @@ const activeCompetitionTitle = computed(() => {
 
 function buildCsvUrl(competition) {
   if (props.publishedCalendarUrl) {
-    const url = new URL('pub', props.publishedCalendarUrl)
-    url.search = new URLSearchParams({
-      gid: competition.gid,
-      range: competition.range,
-      single: 'true',
-      output: 'csv',
-    })
-    return url.href
+    return publishedScheduleCsvUrl(props.publishedCalendarUrl, competition.gid, competition.range)
   }
 
   const params = new URLSearchParams({
@@ -223,66 +217,6 @@ function buildCsvUrl(competition) {
   })
 
   return `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?${params.toString()}`
-}
-
-function parseCsv(csvText) {
-  const rows = []
-  let currentRow = []
-  let currentCell = ''
-  let insideQuotes = false
-
-  for (let index = 0; index < csvText.length; index += 1) {
-    const currentCharacter = csvText[index]
-    const nextCharacter = csvText[index + 1]
-
-    if (currentCharacter === '"') {
-      if (insideQuotes && nextCharacter === '"') {
-        currentCell += '"'
-        index += 1
-      } else {
-        insideQuotes = !insideQuotes
-      }
-
-      continue
-    }
-
-    if (currentCharacter === ',' && !insideQuotes) {
-      currentRow.push(currentCell)
-      currentCell = ''
-      continue
-    }
-
-    if (
-      (currentCharacter === '\n' || currentCharacter === '\r') &&
-      !insideQuotes
-    ) {
-      if (currentCharacter === '\r' && nextCharacter === '\n') {
-        index += 1
-      }
-
-      currentRow.push(currentCell)
-
-      if (currentRow.some(cell => cell.trim() !== '')) {
-        rows.push(currentRow)
-      }
-
-      currentRow = []
-      currentCell = ''
-      continue
-    }
-
-    currentCell += currentCharacter
-  }
-
-  if (currentCell !== '' || currentRow.length > 0) {
-    currentRow.push(currentCell)
-
-    if (currentRow.some(cell => cell.trim() !== '')) {
-      rows.push(currentRow)
-    }
-  }
-
-  return rows
 }
 
 function normaliseValue(value) {

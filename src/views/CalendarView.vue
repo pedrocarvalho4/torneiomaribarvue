@@ -61,39 +61,28 @@
 
       <ScheduleSearchBoard
         v-else-if="activeSection === 'search'"
-        :sheet-id="preview?.fieldsWorkbook"
+        :load-matches="preview?.loadMatches"
       />
 
       <ScheduleFieldsBoard
         v-else-if="activeSection === 'fields'"
-        :sheet-id="preview?.fieldsWorkbook"
+        :load-matches="preview?.loadMatches"
       />
 
       <ScheduleNextPendingMatchesBoard
         v-else-if="activeSection === 'nextPending'"
-        :sheet-id="preview?.fieldsWorkbook"
+        :load-matches="preview?.loadMatches"
       />
       <ScheduleRankingsBoard
         v-else-if="activeSection === 'rankings'"
-        :sheet-id="preview?.matchesWorkbook"
         :published-calendar-url="preview?.publishedCalendarUrl"
       />
-
-      <a
-        v-if="preview && activeSection !== 'calendar'"
-        class="schedule-preview-link"
-        :href="`https://docs.google.com/spreadsheets/d/${activeSection === 'rankings' ? preview.matchesWorkbook : preview.fieldsWorkbook}/edit`"
-        target="_blank"
-        rel="noopener"
-      >
-        {{ t('calendarPreview.openSheet') }}
-      </a>
     </section>
 
     <RouterLink v-if="preview" class="schedule-preview-link" to="/calendarios-resultados">
       {{ t('calendarPreview.back') }}
     </RouterLink>
-    <RouterLink v-else-if="showCalendarPreview" class="schedule-preview-link" to="/calendario-2027">
+    <RouterLink v-else class="schedule-preview-link" to="/calendario-2027/">
       {{ t('calendarPreview.link') }}
     </RouterLink>
 
@@ -119,7 +108,6 @@ const { t } = useI18n()
 defineProps({ preview: Object })
 
 const activeSection = ref('calendar')
-const showCalendarPreview = import.meta.env.DEV
 </script>
 
 <style scoped>
