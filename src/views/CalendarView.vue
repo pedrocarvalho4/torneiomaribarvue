@@ -1,10 +1,10 @@
 <template>
   <Container>
-    <SectionTitle :title="t('scheduleResults.title')" />
+    <SectionTitle :title="t(preview ? 'calendarPreview.title' : 'scheduleResults.title')" />
 
     <section class="schedule-header">
-      <h2>{{ t('testSchedule.title') }}</h2>
-      <p>{{ t('testSchedule.description') }}</p>
+      <h2>{{ t(preview ? 'calendarPreview.calendarTitle' : 'testSchedule.title') }}</h2>
+      <p>{{ t(preview ? 'calendarPreview.description' : 'testSchedule.description') }}</p>
     </section>
 
     <div class="actions">
@@ -14,7 +14,7 @@
         type="button"
         @click="activeSection = 'calendar'"
       >
-        {{ t('testSchedule.calendars') }}
+        {{ t(preview ? 'calendarPreview.schedules' : 'testSchedule.calendars') }}
       </button>
 
       <button
@@ -56,23 +56,46 @@
     <section class="schedule-content">
       <ScheduleFullCalendarBoard
         v-if="activeSection === 'calendar'"
+        :preview="preview"
       />
 
       <ScheduleSearchBoard
         v-else-if="activeSection === 'search'"
+        :sheet-id="preview?.fieldsWorkbook"
       />
 
       <ScheduleFieldsBoard
         v-else-if="activeSection === 'fields'"
+        :sheet-id="preview?.fieldsWorkbook"
       />
 
       <ScheduleNextPendingMatchesBoard
         v-else-if="activeSection === 'nextPending'"
+        :sheet-id="preview?.fieldsWorkbook"
       />
       <ScheduleRankingsBoard
         v-else-if="activeSection === 'rankings'"
+        :sheet-id="preview?.matchesWorkbook"
+        :published-calendar-url="preview?.publishedCalendarUrl"
       />
+
+      <a
+        v-if="preview && activeSection !== 'calendar'"
+        class="schedule-preview-link"
+        :href="`https://docs.google.com/spreadsheets/d/${activeSection === 'rankings' ? preview.matchesWorkbook : preview.fieldsWorkbook}/edit`"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ t('calendarPreview.openSheet') }}
+      </a>
     </section>
+
+    <RouterLink v-if="preview" class="schedule-preview-link" to="/calendarios-resultados">
+      {{ t('calendarPreview.back') }}
+    </RouterLink>
+    <RouterLink v-else-if="showCalendarPreview" class="schedule-preview-link" to="/calendario-2027">
+      {{ t('calendarPreview.link') }}
+    </RouterLink>
 
     <SponsorsCarousel />
   </Container>
@@ -93,11 +116,19 @@ import ScheduleNextPendingMatchesBoard from '../components/ScheduleNextPendingMa
 import ScheduleRankingsBoard from '../components/ScheduleRankingsBoard.vue'
 
 const { t } = useI18n()
+defineProps({ preview: Object })
 
 const activeSection = ref('calendar')
+const showCalendarPreview = import.meta.env.DEV
 </script>
 
 <style scoped>
+.schedule-preview-link {
+  align-self: flex-start;
+  color: var(--color-primary-dark, #0b4f99);
+  font-size: 0.875rem;
+}
+
 .schedule-header {
   padding: 40px 32px;
   margin-bottom: 32px;

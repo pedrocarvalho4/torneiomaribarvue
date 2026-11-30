@@ -8,6 +8,7 @@ const pages = {
   'past-editions': ['/edicoes-passadas', 'Edições Passadas | Torneio Maribar', 'Revê os vídeos oficiais e recorda as edições anteriores do Torneio Maribar de voleibol de praia.'],
   info: ['/informacoes-inscricoes', 'Inscrições e Preços | Torneio Maribar 2027', 'As inscrições abrem a 1 de junho de 2027. Consulta os preços, as vagas por escalão e a localização do torneio.'],
   calendar: ['/calendarios-resultados', 'Calendários e Resultados 2026 | Torneio Maribar', 'Consulta os calendários, os jogos por campo e as classificações da edição de 2026 do Torneio Maribar.'],
+  'calendar-2027-preview': [null, 'Calendário de 2027 — Pré-visualização | Torneio Maribar', 'Pré-visualização do calendário de 2027.'],
   gallery: ['/galeria', 'Galeria de Fotos | Torneio Maribar', 'Explora os álbuns de fotografias das edições do Torneio Maribar de voleibol de praia.'],
   rules: ['/regulamento', 'Regulamento | Torneio Maribar 2027', 'Consulta as regras, os escalões, o formato competitivo e os prémios do Torneio Maribar de 2027.'],
   'test-schedule': [null, 'Calendário de Testes | Torneio Maribar', 'Página de testes do calendário do torneio.'],

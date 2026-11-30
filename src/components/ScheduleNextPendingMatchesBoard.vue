@@ -27,33 +27,13 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
 import ScheduleMatchList from './ScheduleMatchList.vue'
+import { fieldsWorkbook2026, scheduleFields } from '../data/scheduleFields.js'
 
 const { t } = useI18n()
 
-const sheetID = '1kfgRR4FLQLwYU7rOFgX_GMCch5YNbtAgQ9rP-GMvJpY'
-
-const fields = [
-  { name: 'Campo 1', gid: '650587454' },
-  { name: 'Campo 2', gid: '1262682405' },
-  { name: 'Campo 3', gid: '904494172' },
-  { name: 'Campo 4', gid: '905396585' },
-  { name: 'Campo 5', gid: '1492041148' },
-  { name: 'Campo 6', gid: '97577329' },
-  { name: 'Campo 7', gid: '1900519433' },
-  { name: 'Campo 8', gid: '893152317' },
-  { name: 'Campo 9', gid: '736332025' },
-  { name: 'Campo 10', gid: '1021276879' },
-  { name: 'Campo 11', gid: '2021499087' },
-  { name: 'Campo 12', gid: '932659387' },
-  { name: 'Campo 13', gid: '2097218917' },
-  { name: 'Campo 14', gid: '739111083' },
-  { name: 'Campo 15', gid: '1891098394' },
-  { name: 'Campo 16', gid: '457615366' },
-  { name: 'Campo 17', gid: '326434782' },
-  { name: 'Campo 18', gid: '1359512400' },
-  { name: 'Campo 19', gid: '1668490881' },
-  { name: 'Campo 20', gid: '757667119' },
-]
+const props = defineProps({ sheetId: String })
+const sheetId = props.sheetId || fieldsWorkbook2026
+const fields = props.sheetId ? scheduleFields : scheduleFields.slice(0, 20)
 
 const rows = ref([])
 const loading = ref(false)
@@ -85,7 +65,7 @@ function normalizeRow(row, field) {
 }
 
 async function fetchField(field) {
-  const url = `https://docs.google.com/spreadsheets/d/${sheetID}/gviz/tq?tqx=out:json&gid=${field.gid}&_=${Date.now()}`
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:json&gid=${field.gid}&_=${Date.now()}`
   const response = await fetch(url)
   const text = await response.text()
   const json = JSON.parse(text.substring(47).slice(0, -2))
@@ -99,6 +79,7 @@ async function loadSchedule() {
 
   try {
     const results = await Promise.allSettled(fields.map((field) => fetchField(field)))
+    if (props.sheetId && results.every((result) => result.status === 'rejected')) error.value = true
 
     rows.value = results
       .filter((result) => result.status === 'fulfilled')

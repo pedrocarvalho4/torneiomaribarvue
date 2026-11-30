@@ -22,6 +22,11 @@ export const routes = [
     name: 'test-schedule',
     component: TestScheduleView,
   },
+  ...(import.meta.env.DEV ? [{
+    path: '/calendario-2027',
+    name: 'calendar-2027-preview',
+    component: () => import('../views/CalendarPreview2027View.vue'),
+  }] : []),
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
 ]
 

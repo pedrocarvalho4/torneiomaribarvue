@@ -121,7 +121,8 @@ import { useI18n } from '../i18n'
 
 const { t } = useI18n()
 
-const spreadsheetId = '14ICaVXjlOjBSFDSxW3p8TrE5y0KsLJJIwR4-NMxytQk'
+const props = defineProps({ sheetId: String, publishedCalendarUrl: String })
+const spreadsheetId = props.sheetId || '14ICaVXjlOjBSFDSxW3p8TrE5y0KsLJJIwR4-NMxytQk'
 
 const competitions = [
   {
@@ -204,6 +205,17 @@ const activeCompetitionTitle = computed(() => {
 })
 
 function buildCsvUrl(competition) {
+  if (props.publishedCalendarUrl) {
+    const url = new URL('pub', props.publishedCalendarUrl)
+    url.search = new URLSearchParams({
+      gid: competition.gid,
+      range: competition.range,
+      single: 'true',
+      output: 'csv',
+    })
+    return url.href
+  }
+
   const params = new URLSearchParams({
     tqx: 'out:csv',
     gid: competition.gid,
