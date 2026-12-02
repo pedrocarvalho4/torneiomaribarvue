@@ -45,12 +45,14 @@ import { fieldsWorkbook2026, scheduleFields } from '../data/scheduleFields.js'
 
 const { t } = useI18n()
 
-const props = defineProps({ loadMatches: Function })
+const props = defineProps({ liveSchedule: Object })
 const fields = scheduleFields
 
 const rows = ref([])
-const loading = ref(false)
-const error = ref(false)
+const historicalLoading = ref(false)
+const historicalError = ref(false)
+const loading = computed(() => props.liveSchedule?.loading ?? historicalLoading.value)
+const error = computed(() => props.liveSchedule?.error ?? historicalError.value)
 const fieldFilter = ref('')
 
 function formatTime(cell) {
@@ -86,23 +88,20 @@ async function fetchField(field) {
 }
 
 async function loadSchedule() {
-  loading.value = true
-  error.value = false
+  if (props.liveSchedule) return
+
+  historicalLoading.value = true
+  historicalError.value = false
 
   try {
-    if (props.loadMatches) {
-      rows.value = await props.loadMatches()
-      return
-    }
-
     const results = await Promise.allSettled(fields.map((field) => fetchField(field)))
     rows.value = results
       .filter((result) => result.status === 'fulfilled')
       .flatMap((result) => result.value)
   } catch {
-    error.value = true
+    historicalError.value = true
   } finally {
-    loading.value = false
+    historicalLoading.value = false
   }
 }
 
@@ -124,26 +123,21 @@ function sortMatches(a, b) {
   return fieldA - fieldB
 }
 
-const allMatches = computed(() => rows.value.slice().sort(sortMatches))
+const allMatches = computed(() => [...(props.liveSchedule?.matches ?? rows.value)].sort(sortMatches))
 
 const matchesByField = computed(() => {
+  const filtered = allMatches.value.filter((match) => !fieldFilter.value || match.field === fieldFilter.value)
+  if (props.liveSchedule) return filtered
+
   let firstPendingMarked = false
 
-  return allMatches.value
-    .filter((match) => !fieldFilter.value || match.field === fieldFilter.value)
-    .map((match) => {
-      const isPending = !match.resultA && !match.resultB
-      const isFirstPending = isPending && !firstPendingMarked
+  return filtered.map((match) => {
+    const isPending = !match.resultA && !match.resultB
+    const isFirstPending = isPending && !firstPendingMarked
+    if (isFirstPending) firstPendingMarked = true
 
-      if (isFirstPending) {
-        firstPendingMarked = true
-      }
-
-      return {
-        ...match,
-        isFirstPending,
-      }
-    })
+    return { ...match, isFirstPending }
+  })
 })
 
 onMounted(() => {

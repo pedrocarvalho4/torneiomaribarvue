@@ -6,6 +6,9 @@
         <strong>{{ match.field }}</strong>
         <span>{{ [match.day, match.time].filter(Boolean).join(' · ') }}</span>
       </div>
+      <span v-if="match.status" class="match-status" :class="match.status">
+        {{ t(`matchStatus.${match.status}`) }}
+      </span>
       <div class="match-team">
         <span>{{ match.teamA || '–' }}</span>
         <strong v-if="match.resultA || match.resultB">{{ match.resultA || '–' }}</strong>
@@ -25,6 +28,7 @@
           <th scope="col">{{ t('scheduleFields.table.day') }}</th>
           <th scope="col">{{ t('scheduleFields.table.time') }}</th>
           <th scope="col">{{ t('scheduleFields.table.field') }}</th>
+          <th v-if="showStatus" scope="col">{{ t('matchStatus.label') }}</th>
           <th scope="col">{{ t('scheduleFields.table.teamA') }}</th>
           <th></th>
           <th>X</th>
@@ -38,6 +42,11 @@
           <td>{{ match.day }}</td>
           <td>{{ match.time }}</td>
           <td>{{ match.field }}</td>
+          <td v-if="showStatus">
+            <span v-if="match.status" class="match-status" :class="match.status">
+              {{ t(`matchStatus.${match.status}`) }}
+            </span>
+          </td>
           <td>{{ match.teamA }}</td>
           <td>{{ match.resultA }}</td>
           <td>X</td>
@@ -50,13 +59,14 @@
 </template>
 
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '../i18n'
 
-defineProps({ matches: { type: Array, required: true } })
+const props = defineProps({ matches: { type: Array, required: true } })
 
 const { t } = useI18n()
 const showCards = ref(false)
+const showStatus = computed(() => props.matches.some((match) => match.status))
 let smallScreen
 
 function updateLayout() {
@@ -121,6 +131,34 @@ onBeforeUnmount(() => {
 
 .match-team strong {
   flex-shrink: 0;
+}
+
+.match-status {
+  display: inline-block;
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eaf0f6;
+  color: #35485c;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.match-status.called {
+  background: #fff0c7;
+  color: #694500;
+}
+
+.match-status.inProgress {
+  background: #dcf4e7;
+  color: #125638;
+}
+
+.match-status.next {
+  background: #e3efff;
+  color: #174e8b;
 }
 
 .table-wrapper {

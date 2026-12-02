@@ -51,6 +51,18 @@ export const translations = {
   scheduleFields,
   scheduleNextPendingMatches,
   rankings,
+  matchStatus: {
+    label: { pt: 'Estado', en: 'Status', es: 'Estado' },
+    called: { pt: 'Em chamada', en: 'Called to court', es: 'Convocado a pista' },
+    inProgress: { pt: 'A decorrer', en: 'In progress', es: 'En juego' },
+    next: { pt: 'Próximo jogo', en: 'Next match', es: 'Próximo partido' },
+    finished: { pt: 'Terminado', en: 'Finished', es: 'Finalizado' },
+    unavailable: {
+      pt: 'Estados em direto temporariamente indisponíveis.',
+      en: 'Live match statuses are temporarily unavailable.',
+      es: 'Los estados en directo no están disponibles temporalmente.',
+    },
+  },
   calendarPreview: {
     link: { pt: 'Pré-visualização 2027', en: '2027 preview', es: 'Vista previa 2027' },
     title: { pt: 'Calendário de 2027 — Pré-visualização', en: '2027 Schedule — Preview', es: 'Calendario de 2027 — Vista previa' },

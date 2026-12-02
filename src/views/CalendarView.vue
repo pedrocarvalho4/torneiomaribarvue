@@ -54,6 +54,10 @@
     </div>
 
     <section class="schedule-content">
+      <p v-if="showLiveStatus && liveSchedule.statusUnavailable" class="live-status-note" role="status">
+        {{ t('matchStatus.unavailable') }}
+      </p>
+
       <ScheduleFullCalendarBoard
         v-if="activeSection === 'calendar'"
         :preview="preview"
@@ -61,17 +65,17 @@
 
       <ScheduleSearchBoard
         v-else-if="activeSection === 'search'"
-        :load-matches="preview?.loadMatches"
+        :live-schedule="preview ? liveSchedule : undefined"
       />
 
       <ScheduleFieldsBoard
         v-else-if="activeSection === 'fields'"
-        :load-matches="preview?.loadMatches"
+        :live-schedule="preview ? liveSchedule : undefined"
       />
 
       <ScheduleNextPendingMatchesBoard
         v-else-if="activeSection === 'nextPending'"
-        :load-matches="preview?.loadMatches"
+        :live-schedule="preview ? liveSchedule : undefined"
       />
       <ScheduleRankingsBoard
         v-else-if="activeSection === 'rankings'"
@@ -91,7 +95,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useI18n } from '../i18n'
 
 import Container from '../components/Container.vue'
@@ -105,9 +109,53 @@ import ScheduleNextPendingMatchesBoard from '../components/ScheduleNextPendingMa
 import ScheduleRankingsBoard from '../components/ScheduleRankingsBoard.vue'
 
 const { t } = useI18n()
-defineProps({ preview: Object })
+const props = defineProps({ preview: Object })
 
 const activeSection = ref('calendar')
+const showLiveStatus = computed(() => props.preview && ['search', 'fields', 'nextPending'].includes(activeSection.value))
+const liveSchedule = reactive({ matches: [], loading: true, error: false, statusUnavailable: false })
+const refreshInterval = 30_000
+let loaded = false
+let updating = false
+let interval
+let stopWatching
+
+async function refreshLiveSchedule() {
+  if (!showLiveStatus.value || updating) return
+
+  updating = true
+  liveSchedule.loading = !loaded
+  try {
+    Object.assign(liveSchedule, await props.preview.loadMatches(), { error: false })
+    loaded = true
+  } catch {
+    liveSchedule.error = !loaded
+    liveSchedule.statusUnavailable = loaded
+    liveSchedule.matches = liveSchedule.matches.map((match) =>
+      match.status === 'finished' ? match : { ...match, status: undefined }
+    )
+  } finally {
+    updating = false
+    liveSchedule.loading = false
+  }
+}
+
+onMounted(() => {
+  if (!props.preview) return
+
+  stopWatching = watch(showLiveStatus, (show) => {
+    if (interval !== undefined) window.clearInterval(interval)
+    if (show) {
+      refreshLiveSchedule()
+      interval = window.setInterval(refreshLiveSchedule, refreshInterval)
+    }
+  }, { immediate: true })
+})
+
+onUnmounted(() => {
+  stopWatching?.()
+  if (interval !== undefined) window.clearInterval(interval)
+})
 </script>
 
 <style scoped>
@@ -186,6 +234,15 @@ const activeSection = ref('calendar')
 .schedule-content {
   width: 100%;
   margin-bottom: 40px;
+}
+
+.live-status-note {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: #fff4d7;
+  color: #694500;
+  font-size: 0.875rem;
 }
 
 @media (max-width: 600px) {
