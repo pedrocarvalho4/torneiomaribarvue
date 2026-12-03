@@ -83,7 +83,7 @@
       />
     </section>
 
-    <RouterLink v-if="preview" class="schedule-preview-link" to="/calendarios-resultados">
+    <RouterLink v-if="preview" class="schedule-preview-link" to="/calendarios-resultados/">
       {{ t('calendarPreview.back') }}
     </RouterLink>
     <RouterLink v-else class="schedule-preview-link" to="/calendario-2027/">

@@ -3,7 +3,7 @@
     <SectionTitle :title="t('testSchedule.title')" />
 
     <div class="back-wrapper">
-      <RouterLink class="back-link" to="/calendarios-resultados">
+      <RouterLink class="back-link" to="/calendarios-resultados/">
         ← {{ t('testSchedule.back') }}
       </RouterLink>
     </div>

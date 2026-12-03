@@ -19,7 +19,7 @@ const { t } = useI18n()
         <p>{{ tournamentLocation }}</p>
         <div class="edition-links">
           <a :href="tournamentMapUrl">{{ t('home.viewMap') }}</a>
-          <RouterLink to="/informacoes-inscricoes">{{ t('nav.registrationInfo') }}</RouterLink>
+          <RouterLink to="/informacoes-inscricoes/">{{ t('nav.registrationInfo') }}</RouterLink>
         </div>
       </article>
 

@@ -23,12 +23,12 @@
       <div id="site-navigation" class="nav-right" :class="{ open: isMenuOpen }">
         <ul class="nav-links">
           <li><router-link to="/" @click="closeMenu">{{ t('nav.home') }}</router-link></li>
-          <li><router-link to="/sobre" @click="closeMenu">{{ t('nav.about') }}</router-link></li>
-          <li><router-link to="/edicoes-passadas" @click="closeMenu">{{ t('nav.pastEditions') }}</router-link></li>
-          <li><router-link to="/informacoes-inscricoes" @click="closeMenu">{{ t('nav.registrationInfo') }}</router-link></li>
-          <li><router-link to="/calendarios-resultados" @click="closeMenu">{{ t('nav.scheduleResults') }}</router-link></li>
-          <li><router-link to="/galeria" @click="closeMenu">{{ t('nav.gallery') }}</router-link></li>
-          <li><router-link to="/regulamento" @click="closeMenu">{{ t('nav.rules') }}</router-link></li>
+          <li><router-link to="/sobre/" @click="closeMenu">{{ t('nav.about') }}</router-link></li>
+          <li><router-link to="/edicoes-passadas/" @click="closeMenu">{{ t('nav.pastEditions') }}</router-link></li>
+          <li><router-link to="/informacoes-inscricoes/" @click="closeMenu">{{ t('nav.registrationInfo') }}</router-link></li>
+          <li><router-link to="/calendarios-resultados/" @click="closeMenu">{{ t('nav.scheduleResults') }}</router-link></li>
+          <li><router-link to="/galeria/" @click="closeMenu">{{ t('nav.gallery') }}</router-link></li>
+          <li><router-link to="/regulamento/" @click="closeMenu">{{ t('nav.rules') }}</router-link></li>
         </ul>
 
         <div class="language-switcher" :aria-label="t('language.selectLanguage')">
