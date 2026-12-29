@@ -190,6 +190,7 @@ const loading = ref(false)
 const error = ref('')
 
 const rankingsCache = new Map()
+let latestRequest = 0
 
 const activeCompetitionConfig = computed(() => {
   return competitions.find(
@@ -252,6 +253,9 @@ function mapRowsToRankings(rows, competition) {
 }
 
 async function loadCompetition(competitionKey, forceReload = false) {
+  const request = ++latestRequest
+  loading.value = false
+  error.value = ''
   const competition = competitions.find(
     item => item.key === competitionKey
   )
@@ -263,12 +267,10 @@ async function loadCompetition(competitionKey, forceReload = false) {
 
   if (!forceReload && rankingsCache.has(competitionKey)) {
     rankings.value = rankingsCache.get(competitionKey)
-    error.value = ''
     return
   }
 
   loading.value = true
-  error.value = ''
 
   try {
     const response = await fetch(buildCsvUrl(competition), {
@@ -283,6 +285,7 @@ async function loadCompetition(competitionKey, forceReload = false) {
     }
 
     const csvText = await response.text()
+    if (request !== latestRequest) return
     const rows = parseCsv(csvText)
 
     const parsedRankings = mapRowsToRankings(
@@ -293,6 +296,7 @@ async function loadCompetition(competitionKey, forceReload = false) {
     rankingsCache.set(competitionKey, parsedRankings)
     rankings.value = parsedRankings
   } catch (exception) {
+    if (request !== latestRequest) return
     console.error(
       `Error loading ranking ${competitionKey}:`,
       exception
@@ -304,7 +308,7 @@ async function loadCompetition(competitionKey, forceReload = false) {
         ? exception.message
         : t('rankings.unknownError')
   } finally {
-    loading.value = false
+    if (request === latestRequest) loading.value = false
   }
 }
 
